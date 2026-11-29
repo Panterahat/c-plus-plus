@@ -174,8 +174,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       setLoadingBtn(submitBtn, true, "Updating...");
 
       try {
+        const hashedNewPass = await sha1(newPass);
+
         const { error } = await window.supabaseClient.auth.updateUser({
-          password: newPass
+          password: hashedNewPass
         });
 
         setLoadingBtn(submitBtn, false, "Update Password");

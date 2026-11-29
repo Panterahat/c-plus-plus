@@ -82,6 +82,15 @@ function getTodayLocalDate() {
   return `${year}-${month}-${day}`;
 }
 
+// 6. SHA-1 Hash Helper (Hex representation using SubtleCrypto)
+async function sha1(text) {
+  const data = new TextEncoder().encode(text);
+  const buf = await crypto.subtle.digest('SHA-1', data);
+  return Array.from(new Uint8Array(buf))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 // 6. Global Auth Guard & User Profile Init
 async function requireAuth() {
   if (!window.supabaseClient) {

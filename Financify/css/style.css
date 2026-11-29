@@ -666,7 +666,7 @@ a {
 .auth-banner-content {
   text-align: center;
   max-width: 480px;
-  margin: 0 auto;
+  margin: auto auto;
 }
 
 .auth-banner-title {

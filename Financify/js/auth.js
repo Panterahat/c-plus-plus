@@ -55,10 +55,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           return;
         }
 
+        // Hash raw password with SHA-1
+        const hashedPassword = await sha1(password);
+
         // Supabase Registration
         const { data, error } = await window.supabaseClient.auth.signUp({
           email: email,
-          password: password,
+          password: hashedPassword,
           options: {
             data: { full_name: fullName }
           }
@@ -78,10 +81,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           }
         }
       } else {
+        // Hash raw password with SHA-1
+        const hashedPassword = await sha1(password);
+
         // Supabase Login
         const { data, error } = await window.supabaseClient.auth.signInWithPassword({
           email: email,
-          password: password
+          password: hashedPassword
         });
 
         setLoading(submitBtn, false, "Login");
