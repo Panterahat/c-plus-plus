@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Personal Finance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-icon"><i class="fas fa-wallet"></i></div>
+          <span>PFMS</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="transactions.html" class="sidebar-link">
+              <i class="fas fa-exchange-alt"></i>
+              <span>Transactions</span>
+            </a>
+          </li>
+          <li>
+            <a href="budgets.html" class="sidebar-link">
+              <i class="fas fa-pie-chart"></i>
+              <span>Budgets</span>
+            </a>
+          </li>
+          <li>
+            <a href="reports.html" class="sidebar-link">
+              <i class="fas fa-chart-bar"></i>
+              <span>Reports</span>
+            </a>
+          </li>
+          <li>
+            <a href="settings.html" class="sidebar-link active">
+              <i class="fas fa-cog"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="#" class="sidebar-link" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="user-profile-pill">
+          <span class="user-name">Loading...</span>
+          <i class="fas fa-chevron-down" style="font-size: 12px; color: #94a3b8;"></i>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Customize your account and security</p>
+        </div>
+
+        <!-- Settings Tabs -->
+        <div class="tab-container">
+          <button class="tab-btn active" data-tab="profile">Profile</button>
+          <button class="tab-btn" data-tab="preferences">Preferences</button>
+          <button class="tab-btn" data-tab="security">Security</button>
+        </div>
+
+        <!-- Tab 1: Profile -->
+        <div id="profileTabContent" class="tab-content active">
+          <div class="card" style="max-width: 600px;">
+            <!-- Avatar Upload Section -->
+            <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 28px;">
+              <div id="avatarPreviewContainer" style="margin-bottom: 12px;">
+                <div class="avatar-initials" style="width: 90px; height: 90px; font-size: 32px;" id="profileInitials">U</div>
+              </div>
+
+              <input type="file" id="photoFileInput" accept="image/*" style="display: none;">
+              <button type="button" class="btn-solid" id="changePhotoBtn" style="width: auto; padding: 8px 18px; font-size: 13px; background: #e2e8f0; color: #334155;">
+                <i class="fas fa-camera"></i> Change Photo
+              </button>
+              <div style="font-size: 12px; color: #94a3b8; margin-top: 6px;">Supported: JPG, PNG, WEBP (Max 2MB)</div>
+            </div>
+
+            <form id="profileForm">
+              <div class="form-group">
+                <label class="form-label" for="fullNameInput">Full Name</label>
+                <input type="text" id="fullNameInput" class="form-input" placeholder="Your Full Name" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="emailReadOnlyInput">Email Address</label>
+                <input type="email" id="emailReadOnlyInput" class="form-input" style="background: #f1f5f9; cursor: not-allowed;" readonly>
+                <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">Email address is managed by Supabase Authentication.</div>
+              </div>
+
+              <button type="submit" id="saveProfileBtn" class="btn-solid">Save Profile Changes</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 2: Preferences -->
+        <div id="preferencesTabContent" class="tab-content">
+          <div class="card" style="max-width: 600px;">
+            <h3 class="card-title" style="margin-bottom: 20px;">Display Preferences</h3>
+            <form id="preferencesForm">
+              <div class="form-group">
+                <label class="form-label" for="currencySelect">Currency Symbol</label>
+                <select id="currencySelect" class="form-select">
+                  <option value="৳">৳ (BDT - Taka)</option>
+                  <option value="$">$ (USD - Dollar)</option>
+                  <option value="€">€ (EUR - Euro)</option>
+                  <option value="£">£ (GBP - Pound)</option>
+                  <option value="₹">₹ (INR - Rupee)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="defaultViewSelect">Default Dashboard View</label>
+                <select id="defaultViewSelect" class="form-select">
+                  <option value="this_month">This Month</option>
+                  <option value="last_month">Last Month</option>
+                </select>
+              </div>
+
+              <button type="submit" id="savePrefBtn" class="btn-solid">Save Preferences</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 3: Security -->
+        <div id="securityTabContent" class="tab-content">
+          <div class="card" style="max-width: 600px;">
+            <h3 class="card-title" style="margin-bottom: 20px;">Change Password</h3>
+            <form id="securityForm">
+              <div class="form-group">
+                <label class="form-label" for="newPasswordInput">New Password</label>
+                <input type="password" id="newPasswordInput" class="form-input" placeholder="New Password (min 6 chars)" required minlength="6">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="confirmNewPasswordInput">Confirm New Password</label>
+                <input type="password" id="confirmNewPasswordInput" class="form-input" placeholder="Confirm New Password" required minlength="6">
+              </div>
+
+              <button type="submit" id="changePasswordBtn" class="btn-solid">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

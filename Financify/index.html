@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Personal Finance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Left Banner -->
+    <div class="auth-banner">
+      <div class="auth-banner-header">
+        <div class="brand-icon"><i class="fas fa-wallet"></i></div>
+        <span style="font-size: 22px; font-weight: 700;">PFMS</span>
+      </div>
+
+      <div class="auth-banner-content">
+        <h1 class="auth-banner-title">Personal Finance Management System</h1>
+        <p class="auth-banner-sub">Plan • Track • Save • Grow</p>
+
+        <div style="font-size: 90px; color: rgba(255,255,255,0.9); margin: 30px 0;">
+          <i class="fas fa-chart-line"></i>
+          <i class="fas fa-coins" style="margin-left: -20px;"></i>
+        </div>
+
+        <p class="auth-quote">"Take control of your money, build a better tomorrow."</p>
+      </div>
+
+      <div style="font-size: 12px; opacity: 0.6; text-align: center;">
+        PFMS Academic University Project
+      </div>
+    </div>
+
+    <!-- Right Login / Register Card -->
+    <div class="auth-form-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2 id="authTitle">Welcome Back!</h2>
+          <p id="authSubtitle">Login to manage your finances</p>
+        </div>
+
+        <div id="authErrorMessage" style="color: #ef4444; font-size: 13px; font-weight: 600; margin-bottom: 14px; background: #fee2e2; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; display: none;"></div>
+        <div id="authSuccessMessage" style="color: #047857; font-size: 13px; font-weight: 600; margin-bottom: 14px; background: #d1fae5; border: 1px solid #a7f3d0; padding: 10px 14px; border-radius: 8px; display: none;"></div>
+
+        <form id="authForm">
+          <!-- Full Name Field (Register Mode Only) -->
+          <div class="form-group" id="fullNameGroup" style="display: none;">
+            <label class="form-label" for="fullNameInput">Full Name</label>
+            <div style="position: relative;">
+              <i class="fas fa-user" style="position: absolute; left: 14px; top: 16px; color: #94a3b8;"></i>
+              <input type="text" id="fullNameInput" class="form-input" style="padding-left: 42px;" placeholder="Full Name">
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label class="form-label" for="emailInput">Email Address</label>
+            <div style="position: relative;">
+              <i class="fas fa-envelope" style="position: absolute; left: 14px; top: 16px; color: #94a3b8;"></i>
+              <input type="email" id="emailInput" class="form-input" style="padding-left: 42px;" placeholder="name@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label class="form-label" for="passwordInput">Password</label>
+            <div style="position: relative;">
+              <i class="fas fa-lock" style="position: absolute; left: 14px; top: 16px; color: #94a3b8;"></i>
+              <input type="password" id="passwordInput" class="form-input" style="padding-left: 42px; padding-right: 42px;" placeholder="Password (min 6 characters)" required autocomplete="current-password">
+              <i class="fas fa-eye" id="toggleEye" onclick="togglePasswordVisibility()" style="position: absolute; right: 14px; top: 16px; color: #94a3b8; cursor: pointer;"></i>
+            </div>
+          </div>
+
+          <!-- Confirm Password Field (Register Mode Only) -->
+          <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+            <label class="form-label" for="confirmPasswordInput">Confirm Password</label>
+            <div style="position: relative;">
+              <i class="fas fa-lock" style="position: absolute; left: 14px; top: 16px; color: #94a3b8;"></i>
+              <input type="password" id="confirmPasswordInput" class="form-input" style="padding-left: 42px;" placeholder="Confirm Password" autocomplete="new-password">
+            </div>
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="btn-solid" style="margin-top: 8px;">Login</button>
+        </form>
+
+        <div class="auth-footer">
+          <span id="toggleText">Don't have an account?</span>
+          <a href="#" id="toggleAuthModeBtn">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
